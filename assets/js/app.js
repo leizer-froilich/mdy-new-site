@@ -218,13 +218,60 @@
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { gv.play().catch(function () {}); } else gv.pause(); }); }).observe(gv);
   }
 
+  /* ---------- MDY Siyum HaShas: countdown + calendar ---------- */
+  var SIYUM = Date.parse("2027-06-13T00:00:00-04:00"); // Sunday, UBS Arena (NY time)
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function siyumTick() {
+    var ms = Math.max(0, SIYUM - Date.now()), s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    if (!$("#cdD")) return;
+    $("#cdD").textContent = d; $("#cdH").textContent = pad(h); $("#cdM").textContent = pad(m); $("#cdS").textContent = pad(s % 60);
+  }
+  var ics = $("#icsBtn");
+  if (ics) ics.addEventListener("click", function () {
+    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MDY//Siyum HaShas//EN", "BEGIN:VEVENT",
+      "UID:mdy-siyum-hashas-2027@mdydaf.com", "DTSTAMP:20261211T000000Z", "DTSTART;VALUE=DATE:20270613", "DTEND;VALUE=DATE:20270614",
+      "SUMMARY:The MDY Siyum HaShas", "LOCATION:UBS Arena\\, Elmont\\, NY",
+      "DESCRIPTION:Reb Eli Stefansky's MDY Siyum HaShas. Pre-registration: https://mdydaf.com/en/siyum", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+    a.download = "MDY-Siyum-HaShas.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $$("[data-pick]").forEach(function (g) {
+    var multi = g.dataset.pick === "multi";
+    $$(".pill", g).forEach(function (p) {
+      p.setAttribute("aria-pressed", p.classList.contains("is-on"));
+      p.addEventListener("click", function () {
+        if (!multi) $$(".pill", g).forEach(function (x) { x.classList.remove("is-on"); x.setAttribute("aria-pressed", "false"); });
+        p.classList.toggle("is-on", multi ? undefined : true); p.setAttribute("aria-pressed", p.classList.contains("is-on"));
+      });
+    });
+  });
+
+  /* ---------- giving tabs ---------- */
+  $$(".give__tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".give__tab").forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", on); });
+      $$(".give__panel").forEach(function (p) { var on = p.dataset.panel === b.dataset.give; p.hidden = !on; p.classList.toggle("is-on", on); });
+    });
+  });
+
+  /* ---------- ideas carousel ---------- */
+  var track = $("#ideasTrack");
+  $$("[data-scroll]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dir = +b.dataset.scroll * (doc.dir === "rtl" ? -1 : 1);
+      track.scrollBy({ left: dir * Math.min(420, track.clientWidth * 0.85), behavior: "smooth" });
+    });
+  });
+
   /* ---------- boot ---------- */
   $("#yr").textContent = new Date().getFullYear();
   var initial = new URLSearchParams(location.search).get("lang");
   if (!initial) { try { initial = localStorage.getItem("mdy-lang"); } catch (e) {} }
   setLang(initial || "he", false);
   onScroll();
-  setInterval(tick, 1000);
+  setInterval(function () { tick(); siyumTick(); }, 1000); siyumTick();
   setInterval(function () { showQuote(qi + 1); }, 6000);
   setInterval(renderDaf, 60000);
 })();
