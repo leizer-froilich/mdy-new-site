@@ -1,0 +1,230 @@
+/* MDY hub – interactions */
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var EN = (window.MDY_I18N || {}).en || {};
+  var HE = {};
+  var lang = "he";
+
+  /* ---------- i18n ---------- */
+  $$("[data-i18n]").forEach(function (el) { HE[el.dataset.i18n] = el.textContent; });
+  $$("[data-i18n-html]").forEach(function (el) { HE[el.dataset.i18nHtml] = el.innerHTML; });
+  var TITLE = { he: document.title, en: "MDY · Mercaz Daf Yomi – Every system in one place" };
+
+  function t(key) { return (lang === "en" ? EN[key] : HE[key]) || HE[key] || key; }
+
+  function setLang(l, save) {
+    lang = l === "en" ? "en" : "he";
+    doc.lang = lang; doc.dir = lang === "en" ? "ltr" : "rtl";
+    $$("[data-i18n]").forEach(function (el) { var v = t(el.dataset.i18n); if (v) el.textContent = v; });
+    $$("[data-i18n-html]").forEach(function (el) { var v = t(el.dataset.i18nHtml); if (v) el.innerHTML = v; });
+    document.title = TITLE[lang];
+    $("#langBtn").setAttribute("aria-label", lang === "en" ? "החלפה לעברית" : "Switch to English");
+    $("#nav").setAttribute("aria-label", lang === "en" ? "Main navigation" : "ניווט ראשי");
+    if (save) { try { localStorage.setItem("mdy-lang", lang); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); }
+    renderDaf(); tick(); renderClocks(); showQuote(qi, true);
+  }
+
+  /* ---------- Israel time helpers ---------- */
+  var IL = "Asia/Jerusalem";
+  function ilParts(date) {
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: IL, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", weekday: "short", hour12: false })
+      .formatToParts(date || new Date()).forEach(function (p) { o[p.type] = p.value; });
+    var wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+    return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute, s: +o.second, wd: wd };
+  }
+  function ilOffsetMs() { // Israel wall-clock minus real UTC
+    var p = ilParts(new Date());
+    return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(Date.now() / 1000) * 1000;
+  }
+  function fmtTime(ts, tz) {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "he-IL", { hour: "2-digit", minute: "2-digit", hour12: lang === "en", timeZone: tz }).format(new Date(ts));
+  }
+
+  /* ---------- Hebrew date with gematria ---------- */
+  var HMONTHS = { Tishri: "תשרי", Heshvan: "חשוון", Kislev: "כסלו", Tevet: "טבת", Shevat: "שבט", Adar: "אדר", "Adar I": "אדר א׳", "Adar II": "אדר ב׳", Nisan: "ניסן", Iyar: "אייר", Sivan: "סיוון", Tamuz: "תמוז", Av: "אב", Elul: "אלול" };
+  function hebDate() {
+    var o = {};
+    new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long", year: "numeric", timeZone: IL })
+      .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    if (lang === "en") return o.day + " " + o.month + " " + o.year;
+    return MDYDaf.heNum(+o.day) + " " + (HMONTHS[o.month] || o.month) + " " + MDYDaf.heNum(+o.year % 1000);
+  }
+
+  /* ---------- Daf of the day ---------- */
+  function renderDaf() {
+    if (!window.MDYDaf) return;
+    var p = ilParts(), D = MDYDaf.dafFor(p.y, p.m, p.d);
+    var heb = hebDate();
+    var masName = lang === "en" ? D.en : D.he, num = lang === "en" ? String(D.daf) : D.dafHe;
+    ["#dafMas", "#dafMas2"].forEach(function (s) { $(s).textContent = masName; });
+    ["#dafNum", "#dafNum2"].forEach(function (s) { $(s).textContent = num; });
+    $("#dafEn").textContent = lang === "en" ? D.he + " " + D.dafHe : D.en + " " + D.daf;
+    $("#hebDate").textContent = heb; $("#hebDate2").textContent = heb;
+    $("#cycleNo").textContent = D.cycle;
+    $("#siyumDays").textContent = D.siyumDaysLeft.toLocaleString();
+    var pct = Math.round(((D.index + 1) / D.total) * 100);
+    $("#shasPct").textContent = pct + "%";
+    $("#shasBar").style.width = pct + "%";
+  }
+
+  /* ---------- Shiur schedule (Israel time) ---------- */
+  var SHIURIM = [
+    { key: "sched.en", times: { 0: "07:10", 1: "07:10", 2: "07:10", 3: "07:10", 4: "07:10", 5: "07:10", 6: "22:00" } },
+    { key: "sched.he", times: { 0: "21:00", 1: "21:00", 2: "21:00", 3: "21:00", 4: "21:00", 5: "14:30", 6: "23:00" } }
+  ];
+  var LIVE_MIN = 50;
+  function nextShiur() {
+    var p = ilParts(), nowMin = p.h * 60 + p.mi + p.s / 60, best = null;
+    for (var off = 0; off < 8; off++) {
+      var wd = (p.wd + off) % 7;
+      SHIURIM.forEach(function (sh) {
+        var hm = sh.times[wd].split(":"), start = off * 1440 + (+hm[0]) * 60 + (+hm[1]) - nowMin;
+        if (start + LIVE_MIN <= 0) return;
+        if (!best || start < best.mins) best = { key: sh.key, mins: start };
+      });
+    }
+    return best;
+  }
+  function fmtCountdown(mins) {
+    if (mins <= 0) return lang === "en" ? "LIVE NOW" : "משודר עכשיו";
+    var h = Math.floor(mins / 60), m = Math.floor(mins % 60), s = Math.floor((mins * 60) % 60);
+    if (h >= 24) { var d = Math.floor(h / 24); return lang === "en" ? d + "d " + (h % 24) + "h" : d + " ימ׳ " + (h % 24) + " שע׳"; }
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  function tick() {
+    var n = nextShiur(); if (!n) return;
+    var name = t(n.key), cd = fmtCountdown(n.mins);
+    $("#nextName").textContent = name; $("#nextName2").textContent = name;
+    $("#nextIn").textContent = cd; $("#nextIn2").textContent = cd;
+  }
+
+  /* local equivalents of the Israel times */
+  function nextIlTs(hhmm) {
+    var p = ilParts(), hm = hhmm.split(":");
+    var wall = Date.UTC(p.y, p.m - 1, p.d, +hm[0], +hm[1]);
+    var ts = wall - ilOffsetMs();
+    if (ts < Date.now()) ts += 864e5;
+    return ts;
+  }
+  var userTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || IL;
+  function renderLocal() {
+    $$(".local[data-il]").forEach(function (el) {
+      if (userTz === IL) { el.textContent = ""; return; }
+      el.textContent = (lang === "en" ? "Your time: " : "בשעון שלך: ") + fmtTime(nextIlTs(el.dataset.il), userTz);
+    });
+  }
+
+  /* world clocks for the English shiur */
+  var CITIES = [
+    { tz: "Asia/Jerusalem", he: "ירושלים", en: "Jerusalem" },
+    { tz: "Europe/London", he: "לונדון", en: "London" },
+    { tz: "America/New_York", he: "ניו יורק", en: "New York" },
+    { tz: "America/Chicago", he: "שיקגו", en: "Chicago" },
+    { tz: "America/Los_Angeles", he: "לוס אנג׳לס", en: "Los Angeles" },
+    { tz: "Australia/Melbourne", he: "מלבורן", en: "Melbourne" }
+  ];
+  function renderClocks() {
+    var ul = $("#clocks"); if (!ul) return;
+    var ts = nextIlTs("07:10"), list = CITIES.slice();
+    if (!list.some(function (c) { return c.tz === userTz; })) list.push({ tz: userTz, he: "אצלך", en: "Your time", you: true });
+    ul.innerHTML = list.map(function (c) {
+      var you = c.you || c.tz === userTz;
+      return '<li class="' + (you ? "is-you" : "") + '"><b>' + fmtTime(ts, c.tz) + "</b><span>" + (lang === "en" ? c.en : c.he) + (you && !c.you ? (lang === "en" ? " · you" : " · אצלך") : "") + "</span></li>";
+    }).join("");
+    renderLocal();
+  }
+
+  /* ---------- quotes ---------- */
+  var Q = window.MDY_QUOTES || { en: [], he: [] }, qi = 0;
+  function showQuote(i, instant) {
+    var el = $("#quote"); if (!el || !Q.en.length) return;
+    qi = (i + Q.en.length) % Q.en.length;
+    var set = function () { el.textContent = "“" + (lang === "en" ? Q.en[qi] : Q.he[qi]) + "”"; $("#quoteN").textContent = qi + 1; el.classList.remove("is-out"); };
+    if (instant) return set();
+    el.classList.add("is-out"); setTimeout(set, 450);
+  }
+
+  /* ---------- header, menu, active section ---------- */
+  var hdr = $(".hdr");
+  function onScroll() {
+    hdr.classList.toggle("is-solid", window.scrollY > 40);
+    var y = window.scrollY + 140, cur = null;
+    $$(".hdr__nav a").forEach(function (a) { var s = $(a.getAttribute("href")); if (s && s.offsetTop <= y) cur = a; });
+    $$(".hdr__nav a").forEach(function (a) { a.classList.toggle("is-active", a === cur); });
+    var bg = $("[data-parallax]"); if (bg && window.scrollY < innerHeight * 1.2) bg.style.transform = "translateY(" + window.scrollY * 0.25 + "px)";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  var burger = $("#burger");
+  burger.addEventListener("click", function () { var o = hdr.classList.toggle("is-open"); burger.setAttribute("aria-expanded", o); });
+  $$(".hdr__nav a").forEach(function (a) { a.addEventListener("click", function () { hdr.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }); });
+  $("#langBtn").addEventListener("click", function () { setLang(lang === "en" ? "he" : "en", true); });
+
+  /* ---------- reveal + counters ---------- */
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(el) {
+    var end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = null, dur = 1800;
+    if (reduce) return;
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(end * e).toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        $$("[data-count]", e.target).forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    $$(".reveal").forEach(function (el, i) {
+      var sib = el.parentElement ? $$(":scope > .reveal", el.parentElement).indexOf(el) : 0;
+      el.style.setProperty("--d", Math.min(sib, 6) * 0.08 + "s");
+      io.observe(el);
+    });
+    $$(".sys").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  } else { $$(".reveal").forEach(function (el) { el.classList.add("is-in"); }); }
+
+  /* ---------- system filters + glow ---------- */
+  $$(".filter").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.filter;
+      $$(".filter").forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", on); });
+      $$(".sys").forEach(function (s) { s.classList.toggle("is-hidden", f !== "all" && s.dataset.cat !== f); });
+    });
+  });
+  $$(".sys").forEach(function (s) {
+    s.addEventListener("pointermove", function (e) {
+      var r = s.getBoundingClientRect();
+      s.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+      s.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+    });
+  });
+
+  /* ---------- film ---------- */
+  var film = $("#film"), fbtn = $("#filmPlay");
+  if (film && fbtn) {
+    fbtn.addEventListener("click", function () { film.controls = true; film.play(); film.parentElement.parentElement.classList.add("is-playing"); });
+    film.addEventListener("ended", function () { film.parentElement.parentElement.classList.remove("is-playing"); });
+  }
+  /* gallery video: only play while visible */
+  var gv = $(".gal video");
+  if (gv && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { gv.play().catch(function () {}); } else gv.pause(); }); }).observe(gv);
+  }
+
+  /* ---------- boot ---------- */
+  $("#yr").textContent = new Date().getFullYear();
+  var initial = new URLSearchParams(location.search).get("lang");
+  if (!initial) { try { initial = localStorage.getItem("mdy-lang"); } catch (e) {} }
+  setLang(initial || "he", false);
+  onScroll();
+  setInterval(tick, 1000);
+  setInterval(function () { showQuote(qi + 1); }, 6000);
+  setInterval(renderDaf, 60000);
+})();

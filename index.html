@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDY · מרכז דף יומי – כל המערכות במקום אחד</title>
+<meta name="description" content="MDY – מרכז דף יומי עם ר' אלי סטפנסקי. השיעור היומי הגדול בעולם, וכל המערכות של MDY מא' ועד ת': הדף של היום, נקודות צפייה, שידור חי, MDY שידוך, MDY קיץ, MDY עסקי ועוד.">
+<meta name="theme-color" content="#07131f">
+<link rel="icon" href="assets/img/logo-gold.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="he" href="./?lang=he">
+<link rel="alternate" hreflang="en" href="./?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MDY · Mercaz Daf Yomi – It's not about the Daf, it's about the Yomi">
+<meta property="og:description" content="The world's largest daily Daf Yomi shiur with Reb Eli Stefansky, and every MDY system in one place.">
+<meta property="og:image" content="assets/img/hero-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-1.webp">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"MDY – Mercaz Daf Yomi","alternateName":"מרכז דף יומי","url":"https://mdydaf.com","logo":"assets/img/logo.svg","email":"info@mdydaf.com","foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"Nachal Noam 9","addressLocality":"Ramat Beit Shemesh","addressCountry":"IL"},"founder":{"@id":"#rebeli"}},
+ {"@type":"Person","@id":"#rebeli","name":"Rabbi Eli Stefansky","alternateName":"ר' אלי סטפנסקי","jobTitle":"Founder & Maggid Shiur, MDY"}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דלג לתוכן</a>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zm0 0V19.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3M4 15h3v5H5a1 1 0 01-1-1zm16 0h-3v5h2a1 1 0 001-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0112 7a4.3 4.3 0 018 2.8C20 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 7V5h6v2M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 20c0-3.5 2-6 4.5-6s4.5 2.5 4.5 6M12.5 20c0-2.8 1.8-5 4-5s4 2.2 4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h10a2 2 0 012 2v12a2 2 0 002 2H8a2 2 0 01-2-2zM6 4a2 2 0 00-2 2v1h2M10 9h5M10 13h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 24 24"><path d="M12 6c0-1.5 3-3 3-3s3 1.5 3 3-3 4-3 4M3 15l4-4h4l2 2-2 2H8M3 15v5h9l7-5-2-2-5 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7S10 3 7.5 4 9 7 12 7zm0 0s2-4 4.5-3S15 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><path d="M5 19a14 14 0 0114-14M5 13a8 8 0 018-8M5 7a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-hebrew" viewBox="0 0 24 24"><path d="M5 6l6 12M14 6v12M5 12h4M17 6l2 3-2 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="top">
+  <div class="hdr__in wrap">
+    <a href="#top" class="hdr__logo" aria-label="MDY">
+      <img src="assets/img/logo-white.svg" alt="MDY" width="66" height="45">
+      <span class="hdr__word"><b data-i18n="brand.name">מרכז דף יומי</b><small data-i18n="brand.rabbi">עם ר' אלי סטפנסקי</small></span>
+    </a>
+    <nav class="hdr__nav" id="nav" aria-label="ניווט ראשי">
+      <a href="#today" data-i18n="nav.today">הדף של היום</a>
+      <a href="#systems" data-i18n="nav.systems">המערכות</a>
+      <a href="#watch" data-i18n="nav.watch">נקודות צפייה</a>
+      <a href="#rebeli" data-i18n="nav.rebeli">ר' אלי</a>
+      <a href="#family" data-i18n="nav.family">שידוך · קיץ · עסקי</a>
+      <a href="#team" data-i18n="nav.team">הצוות</a>
+      <a href="#partner" data-i18n="nav.partner">להיות שותפים</a>
+    </nav>
+    <div class="hdr__act">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English"><span data-i18n="lang.switch">EN</span></button>
+      <a class="btn btn--gold btn--sm hdr__live" href="https://zoom.8mindaf.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-live"/></svg><span data-i18n="cta.live">לשידור החי</span></a>
+      <button class="burger" id="burger" type="button" aria-label="תפריט" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="MDY">
+  <div class="hero__bg" data-parallax><img src="assets/img/hero-1.webp" alt="" fetchpriority="high"></div>
+  <div class="hero__veil"></div>
+  <div class="hero__grain"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">מרכז דף יומי · רמת בית שמש · מאז 2018</span></p>
+      <h1 class="hero__title reveal" data-i18n-html="hero.title">זה לא הדף.<br><em>זה היומי.</em></h1>
+      <p class="hero__lead reveal" data-i18n="hero.lead">השיעור היומי הגדול בעולם, עם ר' אלי סטפנסקי. דף אחד, כל יום, עשרות אלפי לומדים בלמעלה מ-30 מדינות. וכל המערכות של MDY, מא' ועד ת', במקום אחד.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--gold" href="https://mdydaf.com/daf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="cta.start">להתחיל מהדף של היום</span></a>
+        <a class="btn btn--ghost" href="#systems"><span data-i18n="cta.systems">לכל 22 המערכות</span><svg class="ic flip"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="todaystrip reveal" aria-live="polite">
+        <div class="todaystrip__c"><span class="todaystrip__k"><span class="pulse"></span><span data-i18n="today.label">הדף של היום</span></span><span class="todaystrip__v"><span id="dafMas">ערכין</span> <b id="dafNum">כ״ד</b></span><span class="todaystrip__s" id="dafEn">Erchin 24</span></div>
+        <div class="todaystrip__c"><span class="todaystrip__k" data-i18n="today.next">השיעור הבא</span><span class="todaystrip__v mono" id="nextIn">—</span><span class="todaystrip__s" id="nextName">—</span></div>
+        <div class="todaystrip__c"><span class="todaystrip__k" data-i18n="today.hebdate">התאריך העברי</span><span class="todaystrip__v" id="hebDate"></span><span class="todaystrip__s" data-i18n="today.il">שעון ירושלים</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="wrap">
+    <ul class="stats" role="list">
+      <li class="reveal"><b data-count="50000" data-suffix="+">50,000+</b><span data-i18n="stat.listeners">מאזינים בכל יום</span></li>
+      <li class="reveal"><b data-count="30" data-suffix="+">30+</b><span data-i18n="stat.countries">מדינות</span></li>
+      <li class="reveal"><b data-count="2711">2,711</b><span data-i18n="stat.dafim">דפים בש״ס</span></li>
+      <li class="reveal"><b data-count="5500" data-suffix="+">5,500+</b><span data-i18n="stat.shidduch">רווקים ורווקות ב-MDY שידוך</span></li>
+    </ul>
+  </div>
+  <a href="#today" class="hero__scroll" aria-label="גלילה"><span></span></a>
+</section>
+
+<!-- ============ TODAY ============ -->
+<section class="sec sec--ivory" id="today">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker" data-i18n="today.kicker">היומי</p>
+      <h2 data-i18n="today.title">היום, כמו כל יום, לומדים את אותו הדף.</h2>
+      <p class="sec__sub" data-i18n="today.sub">הדף של היום מתעדכן כאן אוטומטית לפי לוח הדף היומי, עם שעת השיעור הבא בשעון שלך.</p>
+    </header>
+
+    <div class="today">
+      <article class="today__main reveal">
+        <div class="today__meta"><span data-i18n="today.cycle">מחזור</span> <b id="cycleNo">14</b> · <span id="hebDate2"></span></div>
+        <div class="today__daf"><span id="dafMas2">ערכין</span><b id="dafNum2">כ״ד</b></div>
+        <div class="today__actions">
+          <a class="chip" href="https://mdydaf.com/daf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="today.watch">צפייה</span></a>
+          <a class="chip" href="https://open.spotify.com/show/3Jc3klKnBX09bnVuHsx9lH" target="_blank" rel="noopener"><svg class="ic"><use href="#i-headphones"/></svg><span data-i18n="today.listen">האזנה</span></a>
+          <a class="chip" href="https://mdydaf.com/daf?v=notes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-notes"/></svg><span data-i18n="today.notes">דפי עזר</span></a>
+          <a class="chip" href="https://zoom.8mindaf.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-live"/></svg><span data-i18n="today.zoom">זום</span></a>
+        </div>
+        <img class="today__glow" src="assets/img/passing-daf.webp" alt="" loading="lazy">
+      </article>
+
+      <article class="today__sched reveal">
+        <h3 data-i18n="sched.title">זמני השיעורים</h3>
+        <p class="tiny" data-i18n="sched.tz">שעון ישראל · ובשעון שלך:</p>
+        <ul class="sched" id="sched">
+          <li><span data-i18n="sched.en">השיעור באנגלית</span><b>07:10</b><em data-i18n="sched.en.d">א׳–ו׳ · מוצ״ש 22:00</em><i class="local" data-il="07:10"></i></li>
+          <li><span data-i18n="sched.he">השיעור בעברית</span><b>21:00</b><em data-i18n="sched.he.d">א׳–ה׳ · שישי 14:30 · מוצ״ש 23:00</em><i class="local" data-il="21:00"></i></li>
+        </ul>
+        <div class="sched__next"><span data-i18n="today.next">השיעור הבא</span><b id="nextName2">—</b><span class="mono big" id="nextIn2">—</span></div>
+      </article>
+
+      <article class="today__siyum reveal">
+        <p class="kicker kicker--gold" data-i18n="siyum.kicker">סיום הש״ס ה-14</p>
+        <div class="siyum__days"><b id="siyumDays">178</b><span data-i18n="siyum.days">ימים לסיום הש״ס</span></div>
+        <div class="bar" aria-hidden="true"><span id="shasBar" style="width:93%"></span></div>
+        <p class="tiny"><span id="shasPct">93%</span> <span data-i18n="siyum.done">מהש״ס כבר מאחורינו. עוד לא מאוחר להצטרף לסיום.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYSTEMS א-ת ============ -->
+<section class="sec sec--night" id="systems">
+  <div class="wrap">
+    <header class="sec__head sec__head--split reveal">
+      <div>
+        <p class="kicker kicker--gold" data-i18n="sys.kicker">מאלף ועד תף</p>
+        <h2 data-i18n-html="sys.title">22 מערכות.<br><em>22 אותיות.</em> משפחה אחת.</h2>
+      </div>
+      <p class="sec__sub" data-i18n="sys.sub">כל מה ש-MDY עושה, ממופה לפי האלף-בית. בחרו קטגוריה, או פשוט עברו מאות לאות.</p>
+    </header>
+
+    <div class="filters reveal" role="tablist" aria-label="סינון מערכות">
+      <button class="filter is-on" data-filter="all" role="tab" aria-selected="true" data-i18n="f.all">הכול</button>
+      <button class="filter" data-filter="learn" role="tab" aria-selected="false" data-i18n="f.learn">ללמוד</button>
+      <button class="filter" data-filter="community" role="tab" aria-selected="false" data-i18n="f.community">קהילה</button>
+      <button class="filter" data-filter="family" role="tab" aria-selected="false" data-i18n="f.family">משפחה</button>
+      <button class="filter" data-filter="support" role="tab" aria-selected="false" data-i18n="f.support">לתמוך</button>
+    </div>
+
+    <div class="bento" id="bento">
+      <a class="sys sys--xl sys--img" data-cat="learn" href="https://mdydaf.com/daf" target="_blank" rel="noopener" style="background-image:url(assets/img/shiur.webp)">
+        <span class="sys__l">א</span><svg class="ic sys__i"><use href="#i-book"/></svg>
+        <h3 data-i18n="s1.t">הדף היומי</h3><p data-i18n="s1.d">השיעור המרכזי באנגלית. עומק ישיבתי, המחשה ויזואלית חיה, ודף שלם בכל יום.</p><span class="sys__go" data-i18n="go.watch">לצפייה</span></a>
+      <a class="sys" data-cat="learn" href="https://mdydaf.com/he/learn" target="_blank" rel="noopener">
+        <span class="sys__l">ב</span><svg class="ic sys__i"><use href="#i-hebrew"/></svg>
+        <h3 data-i18n="s2.t">השיעור בעברית</h3><p data-i18n="s2.d">אותו הדף, אותה החיות, בעברית. מעל 10,000 צופים.</p><span class="sys__go" data-i18n="go.more">לפרטים</span></a>
+      <a class="sys sys--gold" data-cat="learn" href="https://zoom.8mindaf.com/" target="_blank" rel="noopener">
+        <span class="sys__l">ג</span><svg class="ic sys__i"><use href="#i-live"/></svg>
+        <h3 data-i18n="s3.t">שידור חי בזום</h3><p data-i18n="s3.d">להיכנס לבית המדרש ברמת בית שמש, מכל מקום בעולם.</p><span class="sys__go" data-i18n="go.join">להצטרף</span></a>
+      <a class="sys sys--tall sys--img" data-cat="community" href="https://goo.gl/maps/8b9Lg9tXaJrjmtfg9" target="_blank" rel="noopener" style="background-image:url(assets/img/shul.webp)">
+        <span class="sys__l">ד</span><svg class="ic sys__i"><use href="#i-home"/></svg>
+        <h3 data-i18n="s4.t">בית המדרש</h3><p data-i18n="s4.d">נחל נועם 9, רמת בית שמש. שיעורים, תפילות ובית חם.</p><span class="sys__go" data-i18n="go.map">להוראות הגעה</span></a>
+      <a class="sys" data-cat="learn" href="#watch">
+        <span class="sys__l">ה</span><svg class="ic sys__i"><use href="#i-play"/></svg>
+        <h3 data-i18n="s5.t">נקודות צפייה</h3><p data-i18n="s5.d">יוטיוב, ספוטיפיי, AllDaf, TorahAnytime, 24Six ועוד.</p><span class="sys__go" data-i18n="go.all">לכל הפלטפורמות</span></a>
+      <a class="sys" data-cat="community" href="https://mdydaf.com/he/learn#satellite-locations" target="_blank" rel="noopener">
+        <span class="sys__l">ו</span><svg class="ic sys__i"><use href="#i-sat"/></svg>
+        <h3 data-i18n="s6.t">שיעורי לוויין</h3><p data-i18n="s6.d">שיעורי MDY חיים בישראל, ארה״ב, קנדה ואירופה.</p><span class="sys__go" data-i18n="go.find">למצוא שיעור</span></a>
+      <a class="sys" data-cat="learn" href="https://mdydaf.com/he/app" target="_blank" rel="noopener">
+        <span class="sys__l">ז</span><svg class="ic sys__i"><use href="#i-phone"/></svg>
+        <h3 data-i18n="s7.t">אפליקציית MDY</h3><p data-i18n="s7.d">iPhone ו-Android, אנגלית ועברית. לצפות, להאזין ולשמור את המקום.</p><span class="sys__go" data-i18n="go.download">להורדה</span></a>
+      <a class="sys" data-cat="learn" href="https://mdydaf.com/daf?v=notes" target="_blank" rel="noopener">
+        <span class="sys__l">ח</span><svg class="ic sys__i"><use href="#i-notes"/></svg>
+        <h3 data-i18n="s8.t">דפי עזר ותרשימים</h3><p data-i18n="s8.d">התרשימים שר' אלי מכין לכל דף. הסוגיה על דף אחד.</p><span class="sys__go" data-i18n="go.open">לפתוח</span></a>
+      <a class="sys" data-cat="learn" href="https://mdydaf.com/he/daf-yomi-calendar" target="_blank" rel="noopener">
+        <span class="sys__l">ט</span><svg class="ic sys__i"><use href="#i-calendar"/></svg>
+        <h3 data-i18n="s9.t">לוח הדף היומי</h3><p data-i18n="s9.d">כל הש״ס, דף אחרי דף, עד הסיום הגדול.</p><span class="sys__go" data-i18n="go.cal">ללוח</span></a>
+      <a class="sys" data-cat="community" href="https://mdydaf.com/he/connect" target="_blank" rel="noopener">
+        <span class="sys__l">י</span><svg class="ic sys__i"><use href="#i-chat"/></svg>
+        <h3>MDY Connect</h3><p data-i18n="s10.d">14 ערוצים רשמיים: וואטסאפ, טלגרם, Google Chat, ספרדית ובוט.</p><span class="sys__go" data-i18n="go.join">להצטרף</span></a>
+      <a class="sys sys--xl sys--img" data-cat="family" href="https://mdydaf.com/he/shidduch" target="_blank" rel="noopener" style="background-image:url(assets/img/shabbaton.webp)">
+        <span class="sys__l">כ</span><svg class="ic sys__i"><use href="#i-heart"/></svg>
+        <h3 data-i18n="s11.t">MDY שידוך</h3><p data-i18n="s11.d">מעל 5,500 רווקים ורווקות. פרטי, חינמי, הצעות AI וליווי של שדכנים אמיתיים.</p><span class="sys__go" data-i18n="go.start">להתחיל</span></a>
+      <a class="sys sys--gold" data-cat="family" href="#family">
+        <span class="sys__l">ל</span><svg class="ic sys__i"><use href="#i-sun"/></svg>
+        <h3 data-i18n="s12.t">MDY קיץ</h3><p data-i18n="s12.d">היומי לא יוצא לחופש. תוכנית הקיץ ובין הזמנים של MDY.</p><span class="sys__go" data-i18n="go.more">לפרטים</span></a>
+      <a class="sys" data-cat="community" href="#family">
+        <span class="sys__l">מ</span><svg class="ic sys__i"><use href="#i-brief"/></svg>
+        <h3 data-i18n="s13.t">MDY עסקי</h3><p data-i18n="s13.d">רשת אנשי עסקים שמתחילים את היום עם הדף, וחסויות לעסקים.</p><span class="sys__go" data-i18n="go.more">לפרטים</span></a>
+      <a class="sys" data-cat="family" href="#family">
+        <span class="sys__l">נ</span><svg class="ic sys__i"><use href="#i-kids"/></svg>
+        <h3>MDY Kids</h3><p data-i18n="s14.d">הדור הבא של היומי. ילדים לומדים מסכתות, כל ערב.</p><span class="sys__go" data-i18n="go.more">לפרטים</span></a>
+      <a class="sys sys--tall sys--img" data-cat="learn" href="https://mdydaf.com/he/gemara-subscription" target="_blank" rel="noopener" style="background-image:url(assets/img/subs.webp)">
+        <span class="sys__l">ס</span><svg class="ic sys__i"><use href="#i-book"/></svg>
+        <h3 data-i18n="s15.t">גמרות MDY</h3><p data-i18n="s15.d">מנוי לגמרות MDY באנגלית. כל כרך חדש מגיע אליכם אוטומטית.</p><span class="sys__go" data-i18n="go.sub">להירשם</span></a>
+      <a class="sys sys--img" data-cat="support" href="https://mdydaf.com/he/sefertorah" target="_blank" rel="noopener" style="background-image:url(assets/img/passing-daf.webp)">
+        <span class="sys__l">ע</span><svg class="ic sys__i"><use href="#i-scroll"/></svg>
+        <h3 data-i18n="s16.t">ספר תורה</h3><p data-i18n="s16.d">הכרת הטוב לר' אלי. 2,711 תיבות, כמניין דפי הש״ס.</p><span class="sys__go" data-i18n="go.dedicate">להקדיש</span></a>
+      <a class="sys" data-cat="community" href="https://mdydaf.com/he/events" target="_blank" rel="noopener">
+        <span class="sys__l">פ</span><svg class="ic sys__i"><use href="#i-star"/></svg>
+        <h3 data-i18n="s17.t">שבתונים ואירועים</h3><p data-i18n="s17.d">שבתוני MDY, שיעורים בבורו פארק, סיומים ומסעות.</p><span class="sys__go" data-i18n="go.events">לאירועים</span></a>
+      <a class="sys" data-cat="community" href="https://mdydaf.com/he/connect" target="_blank" rel="noopener">
+        <span class="sys__l">צ</span><svg class="ic sys__i"><use href="#i-hands"/></svg>
+        <h3 data-i18n="s18.t">MDY תהלים</h3><p data-i18n="s18.d">אומרים תהלים יחד לישועות, שידוכים ורפואות.</p><span class="sys__go" data-i18n="go.join">להצטרף</span></a>
+      <a class="sys" data-cat="support" href="#partner">
+        <span class="sys__l">ק</span><svg class="ic sys__i"><use href="#i-gift"/></svg>
+        <h3 data-i18n="s19.t">הקדשות</h3><p data-i18n="s19.d">להקדיש דף, שיעור או מסכת. מ-1$ ועד תורם המסכת.</p><span class="sys__go" data-i18n="go.dedicate">להקדיש</span></a>
+      <a class="sys sys--gold" data-cat="support" href="https://charidy.com/mdy" target="_blank" rel="noopener">
+        <span class="sys__l">ר</span><svg class="ic sys__i"><use href="#i-hands"/></svg>
+        <h3 data-i18n="s20.t">1,000 לומדים חדשים</h3><p data-i18n="s20.d">לא מגייסים כסף, מגייסים לומדים. פתחו עמוד וצרפו חבר.</p><span class="sys__go" data-i18n="go.page">לפתוח עמוד</span></a>
+      <a class="sys" data-cat="support" href="https://mdymerch.com/" target="_blank" rel="noopener">
+        <span class="sys__l">ש</span><svg class="ic sys__i"><use href="#i-bag"/></svg>
+        <h3 data-i18n="s21.t">חנות MDY</h3><p data-i18n="s21.d">מוצרי MDY לבית, לבית המדרש ולמתנה.</p><span class="sys__go" data-i18n="go.shop">לחנות</span></a>
+      <a class="sys" data-cat="community" href="#gallery">
+        <span class="sys__l">ת</span><svg class="ic sys__i"><use href="#i-image"/></svg>
+        <h3 data-i18n="s22.t">גלריה</h3><p data-i18n="s22.d">אלפי תמונות מרגעים של אחדות, שמחה ולימוד.</p><span class="sys__go" data-i18n="go.gallery">לגלריה</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATCH POINTS ============ -->
+<section class="sec sec--deep" id="watch">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker kicker--gold" data-i18n="watch.kicker">נקודות צפייה</p>
+      <h2 data-i18n="watch.title">הדף הוא אותו הדף בכל מקום.</h2>
+      <p class="sec__sub" data-i18n="watch.sub">בבית המדרש, בזום, בשיעור לוויין או בטלפון. בחרו את הדרך שמתאימה ליום שלכם.</p>
+    </header>
+
+    <ol class="ways">
+      <li class="way reveal"><span class="way__n">01</span><svg class="ic"><use href="#i-home"/></svg><h3 data-i18n="w1.t">בבית המדרש</h3><p data-i18n="w1.d">להצטרף לשיעור בבית המדרש של MDY ברמת בית שמש.</p><a href="https://goo.gl/maps/8b9Lg9tXaJrjmtfg9" target="_blank" rel="noopener" data-i18n="go.map">להוראות הגעה</a></li>
+      <li class="way reveal"><span class="way__n">02</span><svg class="ic"><use href="#i-live"/></svg><h3 data-i18n="w2.t">בשידור חי</h3><p data-i18n="w2.d">להתחבר מכל מקום בעולם וללמוד יחד עם בית המדרש.</p><a href="https://zoom.8mindaf.com/" target="_blank" rel="noopener" data-i18n="go.join">להצטרף</a></li>
+      <li class="way reveal"><span class="way__n">03</span><svg class="ic"><use href="#i-sat"/></svg><h3 data-i18n="w3.t">בשיעור לוויין</h3><p data-i18n="w3.d">שיעורי MDY חיים בישראל, ארה״ב, קנדה, אירופה ומעבר.</p><a href="https://mdydaf.com/he/learn#satellite-locations" target="_blank" rel="noopener" data-i18n="go.find">למצוא שיעור</a></li>
+      <li class="way reveal"><span class="way__n">04</span><svg class="ic"><use href="#i-phone"/></svg><h3 data-i18n="w4.t">באפליקציה</h3><p data-i18n="w4.d">לצפות, להאזין ולשמור את המקום. בדרך, בעבודה, בכל מקום.</p><a href="https://mdydaf.com/he/app" target="_blank" rel="noopener" data-i18n="go.download">להורדה</a></li>
+    </ol>
+
+    <div class="platforms reveal" aria-label="פלטפורמות">
+      <a href="https://www.youtube.com/@MDYDafYomi" target="_blank" rel="noopener"><img src="assets/icons/youtube.svg" alt="" loading="lazy">YouTube</a>
+      <a href="https://open.spotify.com/show/3Jc3klKnBX09bnVuHsx9lH" target="_blank" rel="noopener"><img src="assets/icons/spotify.svg" alt="" loading="lazy">Spotify</a>
+      <a href="https://alldaf.org" target="_blank" rel="noopener"><img src="assets/icons/alldaf.svg" alt="" loading="lazy">AllDaf</a>
+      <a href="https://www.torahanytime.com" target="_blank" rel="noopener"><img src="assets/icons/torahanytime.svg" alt="" loading="lazy">TorahAnytime</a>
+      <a href="https://mdydaf.com/he/connect" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt="" loading="lazy">WhatsApp</a>
+      <a href="https://mdydaf.com/he/connect" target="_blank" rel="noopener"><img src="assets/icons/telegram.svg" alt="" loading="lazy">Telegram</a>
+      <a href="https://24six.app" target="_blank" rel="noopener"><img src="assets/icons/246.svg" alt="" loading="lazy">24Six</a>
+      <a href="https://zoom.8mindaf.com/" target="_blank" rel="noopener"><img src="assets/icons/zoom.svg" alt="" loading="lazy">Zoom</a>
+      <a href="https://mdydaf.com/he/app" target="_blank" rel="noopener"><img src="assets/icons/mdy.svg" alt="" loading="lazy" class="inv">MDY App</a>
+    </div>
+
+    <div class="clocks reveal">
+      <p class="kicker kicker--gold" data-i18n="clocks.title">השיעור באנגלית, ברגע זה, בעולם</p>
+      <ul id="clocks" class="clocks__list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVERYONE ============ -->
+<section class="sec sec--night everyone" id="everyone">
+  <div class="wrap everyone__in">
+    <div class="everyone__copy">
+      <p class="kicker kicker--gold reveal" data-i18n="ev.kicker">מסכת ערכין · כמה אתה שווה?</p>
+      <h2 class="reveal" data-i18n-html="ev.title">אשכנזי? ספרדי? חסיד? דתי לאומי?<br><em>יש מקום לכולם.</em></h2>
+      <p class="sec__sub reveal" data-i18n="ev.sub">העולם מודד אותך לפי מה שיש לך. הגמרא קבעה לכל יהודי ערך, בלי קשר לכסף, למעמד או לחוג. בדיוק כמו השיעור: לכל יהודי יש מקום, ולכל יהודי יש ערך.</p>
+      <div class="sils reveal">
+        <figure><img src="assets/img/sil_ashk_3.webp" alt="" loading="lazy"><figcaption data-i18n="ev.a">אשכנזי</figcaption></figure>
+        <figure><img src="assets/img/sil_seph_1.webp" alt="" loading="lazy"><figcaption data-i18n="ev.s">ספרדי</figcaption></figure>
+        <figure><img src="assets/img/sil_hasid_1.webp" alt="" loading="lazy"><figcaption data-i18n="ev.h">חסיד</figcaption></figure>
+        <figure><img src="assets/img/sil_dl_2.webp" alt="" loading="lazy"><figcaption data-i18n="ev.d">דתי לאומי</figcaption></figure>
+      </div>
+    </div>
+    <div class="phone reveal">
+      <div class="phone__frame">
+        <video id="film" playsinline preload="none" poster="assets/video/erchin-poster.webp" src="assets/video/erchin-film.mp4"></video>
+        <button class="phone__play" id="filmPlay" type="button"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="ev.play">לצפייה בסרט</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REB ELI ============ -->
+<section class="sec sec--ivory" id="rebeli">
+  <div class="wrap rebeli">
+    <div class="rebeli__pic reveal">
+      <div class="rebeli__halo"></div>
+      <img src="assets/img/rebeli.webp" alt="ר' אלי סטפנסקי" loading="lazy" width="1200" height="717">
+    </div>
+    <div class="rebeli__copy">
+      <p class="kicker reveal" data-i18n="re.kicker">המייסד ומגיד השיעור</p>
+      <h2 class="reveal" data-i18n="re.title">ר' אלי סטפנסקי</h2>
+      <p class="reveal" data-i18n="re.p1">יליד שיקגו, שם מסר שיעור דף יומי שגדל ל-45 לומדים. ב-2013 עלה עם משפחתו לרמת בית שמש, וכמה שנים אחר כך התחיל למסור בביתו, בכל ליל שישי, סיכום של שבעת הדפים של השבוע.</p>
+      <p class="reveal" data-i18n="re.p2">את השיעור הראשון של MDY מסר באמצע מסכת עבודה זרה, בדף כ״ח, באמצע סוגיה. הוא לא חיכה למסכת חדשה. מאז MDY גדל משבעה חברים לעשרות אלפים, והשיעור מוקדש בכל יום לעילוי נשמת אמו ע״ה.</p>
+      <figure class="quote reveal" aria-live="polite">
+        <blockquote id="quote">“It's not about the Daf, it's about the Yomi.”</blockquote>
+        <figcaption><span data-i18n="re.chizuk">החיזוק של ר' אלי</span> · <span id="quoteN">1</span>/9</figcaption>
+      </figure>
+      <a class="btn btn--navy reveal" href="mailto:info@mdydaf.com"><span data-i18n="re.mail">לכתוב לר' אלי</span><svg class="ic flip"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAMILY: SHIDDUCH / SUMMER / BUSINESS / KIDS ============ -->
+<section class="sec sec--night" id="family">
+  <div class="wrap">
+    <header class="sec__head sec__head--split reveal">
+      <div>
+        <p class="kicker kicker--gold" data-i18n="fam.kicker">יותר משיעור</p>
+        <h2 data-i18n-html="fam.title">MDY היא משפחה.<br><em>וגם משפחה צריכה מערכות.</em></h2>
+      </div>
+      <p class="sec__sub" data-i18n="fam.sub">מתוך הקהילה של הדף צמחו מערכות שמלוות את הלומדים גם מחוץ לבית המדרש.</p>
+    </header>
+
+    <div class="feat">
+      <article class="feat__card feat__card--wide reveal" id="shidduch">
+        <div class="feat__img" style="background-image:url(assets/img/shidduch.webp)"></div>
+        <div class="feat__body">
+          <span class="tag" data-i18n="sh.tag">MDY שידוך</span>
+          <h3 data-i18n="sh.t">הדרך שבה שידוך צריך לקרות.</h3>
+          <p data-i18n="sh.d">פלטפורמה פרטית וחינמית מבית קהילת MDY. כמה הצעות ביום, בהתאמת AI, ושדכן אמיתי שלוקח את זה הלאה.</p>
+          <ul class="ticks">
+            <li data-i18n="sh.1">לעולם לא מאגר ציבורי. רק מי שמוצע לכם רואה אתכם.</li>
+            <li data-i18n="sh.2">אף אחד לא יודע עד שיש התאמה הדדית.</li>
+            <li data-i18n="sh.3">הורים יכולים לנהל עבור ילדיהם, בהסכמתם.</li>
+            <li data-i18n="sh.4">לכל השקפה, כולל גרושים ואלמנים.</li>
+          </ul>
+          <div class="feat__num"><b>5,500+</b><span data-i18n="sh.num">רווקים ורווקות כבר בפנים</span></div>
+          <a class="btn btn--gold" href="https://mdydaf.com/he/shidduch" target="_blank" rel="noopener"><span data-i18n="go.start">להתחיל</span><svg class="ic flip"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="feat__card reveal">
+        <svg class="ic feat__ic"><use href="#i-sun"/></svg>
+        <span class="tag" data-i18n="su.tag">MDY קיץ</span>
+        <h3 data-i18n="su.t">היומי לא יוצא לחופש.</h3>
+        <p data-i18n="su.d">בין הזמנים, חופשות וטיולים: תוכנית הקיץ של MDY שומרת על הרצף. שיעורים בדרך, נקודות לימוד בערי הנופש, ותוכן מיוחד למשפחות.</p>
+        <a class="link" href="mailto:info@mdydaf.com?subject=MDY%20Summer" data-i18n="su.cta">לקבל עדכונים על הקיץ</a>
+      </article>
+
+      <article class="feat__card reveal">
+        <svg class="ic feat__ic"><use href="#i-brief"/></svg>
+        <span class="tag" data-i18n="bu.tag">MDY עסקי</span>
+        <h3 data-i18n="bu.t">עסקים שמתחילים עם הדף.</h3>
+        <p data-i18n="bu.d">רשת של אנשי עסקים, יזמים ואנשי מקצוע מקהילת MDY: מפגשים, קשרים, וחסויות שמחברות את העסק שלכם לעשרות אלפי לומדים.</p>
+        <a class="link" href="mailto:info@mdydaf.com?subject=MDY%20Business" data-i18n="bu.cta">להצטרף לרשת העסקית</a>
+      </article>
+
+      <article class="feat__card reveal">
+        <svg class="ic feat__ic"><use href="#i-kids"/></svg>
+        <span class="tag">MDY Kids</span>
+        <h3 data-i18n="ki.t">הדור הבא של היומי.</h3>
+        <p data-i18n="ki.d">כל ערב, עשרות ילדים מגיעים ללמוד את המסכתות הקלות יותר. הגמרא הראשונה שלהם, באותה האווירה של בית המדרש.</p>
+        <a class="link" href="mailto:info@mdydaf.com?subject=MDY%20Kids" data-i18n="ki.cta">לרשום ילד</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="sec sec--ivory" id="team">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker" data-i18n="team.kicker">הצוות</p>
+      <h2 data-i18n="team.title">מאחורי כל דף עומדים אנשים.</h2>
+      <p class="sec__sub" data-i18n="team.sub">צוות גדול, בארץ ישראל ובאמריקה, שגורם ל-MDY לקרות כל יום מחדש.</p>
+    </header>
+    <div class="team">
+      <article class="member member--lead reveal">
+        <div class="member__pic"><img src="assets/img/rebeli2.webp" alt="" loading="lazy"></div>
+        <h3 data-i18n="t1.n">ר' אלי סטפנסקי</h3><p data-i18n="t1.r">מייסד ומגיד שיעור</p>
+      </article>
+      <article class="member reveal"><div class="member__mono">א״ק</div><h3 data-i18n="t2.n">אבי קמיונסקי</h3><p data-i18n="t2.r">הוגה MDY Kids</p></article>
+      <article class="member reveal"><div class="member__mono"><svg class="ic"><use href="#i-live"/></svg></div><h3 data-i18n="t3.n">צוות ההפקה והשידור</h3><p data-i18n="t3.r">גרפיקה, וידאו, זום, יוטיוב ואפליקציה</p></article>
+      <article class="member reveal"><div class="member__mono"><svg class="ic"><use href="#i-globe"/></svg></div><h3 data-i18n="t4.n">צוות הקהילה</h3><p data-i18n="t4.r">ישראל ואמריקה: שבתונים, סניפים ואירועים</p></article>
+      <article class="member reveal"><div class="member__mono"><svg class="ic"><use href="#i-heart"/></svg></div><h3 data-i18n="t5.n">צוות השדכנים</h3><p data-i18n="t5.r">שדכנים מנוסים מתוך הקהילה</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="sec sec--night" id="gallery">
+  <div class="wrap">
+    <header class="sec__head sec__head--split reveal">
+      <div><p class="kicker kicker--gold" data-i18n="gal.kicker">MDY בפעולה</p><h2 data-i18n="gal.title">כשהיומי הופך לשמחה.</h2></div>
+      <a class="btn btn--ghost" href="https://mdydaf.com/he/gallery" target="_blank" rel="noopener"><span data-i18n="gal.all">לכל האלבומים</span><svg class="ic flip"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="gal">
+      <figure class="gal__a reveal"><img src="assets/img/event-1.webp" alt="שיעור MDY בבורו פארק" loading="lazy"></figure>
+      <figure class="gal__b reveal"><video src="assets/video/crowd.mp4" muted loop playsinline autoplay preload="none" aria-label="ריקודים בסיום"></video></figure>
+      <figure class="reveal"><img src="assets/img/bp-shiur.webp" alt="" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/img/gal-f0c3.webp" alt="" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/img/campaign.webp" alt="" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/img/gal-4e2f.webp" alt="" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/img/gal-9c91.webp" alt="" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/img/shabbaton.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNER ============ -->
+<section class="sec sec--ivory" id="partner">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="kicker" data-i18n="pa.kicker">להיות שותפים</p>
+      <h2 data-i18n="pa.title">כל דף שנלמד, הוא גם שלכם.</h2>
+      <p class="sec__sub" data-i18n="pa.sub">הקדשה ל-MDY מחזיקה את השיעור, את בית המדרש ואת כל המערכות. לעילוי נשמה, לרפואה, להצלחה.</p>
+    </header>
+    <div class="tiers">
+      <a class="tier reveal" href="https://mdydaf.com/he/product/124" target="_blank" rel="noopener"><span data-i18n="p1">סכום מותאם אישית</span><b><small data-i18n="from">מ-</small>$1</b></a>
+      <a class="tier reveal" href="https://mdydaf.com/he/monthly" target="_blank" rel="noopener"><span data-i18n="p2">תרומה חודשית</span><b><small data-i18n="from">מ-</small>$30</b></a>
+      <a class="tier reveal" href="https://mdydaf.com/he/product/127" target="_blank" rel="noopener"><span data-i18n="p3">ערכת גמרא חינמית ללומד</span><b><small data-i18n="from">מ-</small>$35</b></a>
+      <a class="tier reveal" href="https://mdydaf.com/he/product/129" target="_blank" rel="noopener"><span data-i18n="p4">חסות לשיעור</span><b><small data-i18n="from">מ-</small>$250</b></a>
+      <a class="tier reveal" href="https://mdydaf.com/he/product/128" target="_blank" rel="noopener"><span data-i18n="p5">חסות לכולל</span><b><small data-i18n="from">מ-</small>$360</b></a>
+      <a class="tier tier--gold reveal" href="https://mdydaf.com/he/product/126" target="_blank" rel="noopener"><span data-i18n="p6">חסות להיפוך הדף</span><b><small data-i18n="from">מ-</small>$5,900</b></a>
+      <a class="tier tier--gold reveal" href="https://mdydaf.com/he/product/132" target="_blank" rel="noopener"><span data-i18n="p7">תורם המסכת</span><b><small data-i18n="from">מ-</small>$7,200</b></a>
+      <a class="tier reveal" href="https://mdydaf.com/he/sefertorah" target="_blank" rel="noopener"><span data-i18n="p8">תיבה בספר התורה</span><b>₪120</b></a>
+    </div>
+    <p class="tiny center reveal" data-i18n="pa.legal">MDY Daf Yomi הוא ארגון ללא כוונת רווח הרשום בארה״ב, 501(c)(3), Tax ID 88-3705474.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="sec sec--deep app" id="app">
+  <div class="wrap app__in">
+    <div>
+      <p class="kicker kicker--gold reveal" data-i18n="app.kicker">אפליקציית MDY</p>
+      <h2 class="reveal" data-i18n-html="app.title">הדף בכיס.<br><em>היומי בלב.</em></h2>
+      <p class="sec__sub reveal" data-i18n="app.sub">שיעורי הדף היומי עם ר' אלי, באנגלית ובעברית. לאייפון, לאנדרואיד ולדפדפן.</p>
+      <div class="stores reveal">
+        <a class="store" href="https://apps.apple.com/us/app/mdy-%D7%93%D7%A3-%D7%99%D7%95%D7%9E%D7%99-%D7%A8-%D7%90%D7%9C%D7%99-%D7%A1%D7%98%D7%A4%D7%A0%D7%A1%D7%A7%D7%99/id6769186278" target="_blank" rel="noopener"><small data-i18n="app.ios.s">להורדה ב-</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=mdy.shiurim.heb.com" target="_blank" rel="noopener"><small data-i18n="app.and.s">זמין ב-</small><b>Google Play</b></a>
+      </div>
+    </div>
+    <img class="app__img reveal" src="assets/img/landing.webp" alt="אפליקציית MDY" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="final">
+  <div class="wrap final__in reveal">
+    <img src="assets/img/logo-gold.svg" alt="" width="120" height="82">
+    <h2 data-i18n="fin.t">אין צורך לחכות למסכת הבאה. צריך רק להתחיל.</h2>
+    <a class="btn btn--gold" href="https://mdydaf.com/daf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="cta.start">להתחיל מהדף של היום</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <img src="assets/img/logo-white.svg" alt="MDY" width="80" height="55">
+      <p data-i18n="ftr.about">מרכז דף יומי. נחל נועם 9, רמת בית שמש.</p>
+      <a href="mailto:info@mdydaf.com">info@mdydaf.com</a>
+    </div>
+    <div><h4 data-i18n="ftr.learn">ללמוד</h4><a href="https://mdydaf.com/daf" target="_blank" rel="noopener" data-i18n="ftr.l1">הדף של היום</a><a href="https://mdydaf.com/he/daf-yomi-calendar" target="_blank" rel="noopener" data-i18n="s9.t">לוח הדף היומי</a><a href="https://mdydaf.com/daf?v=notes" target="_blank" rel="noopener" data-i18n="s8.t">דפי עזר ותרשימים</a><a href="https://mdydaf.com/he/app" target="_blank" rel="noopener" data-i18n="s7.t">אפליקציית MDY</a></div>
+    <div><h4 data-i18n="ftr.comm">קהילה</h4><a href="https://mdydaf.com/he/connect" target="_blank" rel="noopener">MDY Connect</a><a href="https://mdydaf.com/he/shidduch" target="_blank" rel="noopener" data-i18n="s11.t">MDY שידוך</a><a href="https://mdydaf.com/he/events" target="_blank" rel="noopener" data-i18n="s17.t">שבתונים ואירועים</a><a href="https://mdydaf.com/he/gallery" target="_blank" rel="noopener" data-i18n="s22.t">גלריה</a></div>
+    <div><h4 data-i18n="ftr.sup">לתמוך</h4><a href="https://mdydaf.com/he/sponsorship" target="_blank" rel="noopener" data-i18n="s19.t">הקדשות</a><a href="https://mdydaf.com/he/sefertorah" target="_blank" rel="noopener" data-i18n="s16.t">ספר תורה</a><a href="https://mdydaf.com/he/gemara-subscription" target="_blank" rel="noopener" data-i18n="s15.t">גמרות MDY</a><a href="https://mdymerch.com/" target="_blank" rel="noopener" data-i18n="s21.t">חנות MDY</a></div>
+  </div>
+  <div class="wrap ftr__base">
+    <span>© <span id="yr">2026</span> MDY Daf Yomi · <span data-i18n="ftr.concept">גרסת קונספט לאתר החדש</span></span>
+    <span class="ftr__q">“It's not about the Daf. It's about the Yomi!”</span>
+  </div>
+</footer>
+
+<script src="assets/js/daf.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
