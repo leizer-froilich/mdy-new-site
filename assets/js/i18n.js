@@ -11,8 +11,16 @@ window.MDY_I18N = {
     "cta.live": "Join Live", "cta.start": "Start with today's Daf", "cta.systems": "Explore all 22 systems",
 
     "hero.eyebrow": "Mercaz Daf Yomi · Ramat Beit Shemesh · Since 2018",
+    "hero.laurel": "<b>80,000+</b> views a day<br>across 49 locations",
+    "hero.side1": "One daf.<br>Every day.<br>Everywhere.", "hero.side2": "Learn.<br>Persist.<br>Finish.",
+    "hc0": "Daf Yomi", "hc1": "Siyum HaShas", "hc2": "MDY Shidduch", "hc3": "The Beis Medrash", "hc4": "Shabbatons & Events", "hc5": "MDY Gemaras",
+    "app.f1": "Watch and listen, even offline", "app.f2": "Notes and charts for every daf", "app.f3": "Save your place and track your progress through Shas",
+    "mk.by": "Reb Eli Stefansky · 48 min", "mk.hi": "Good morning", "mk.cycle": "Cycle 14", "mk.en": "English", "mk.he": "Hebrew", "mk.8": "8 minutes",
+    "mk.shas": "of Shas behind you", "mk.cont": "Continue watching", "mk.r1": "Weekly review", "mk.r1d": "8 Minute Daf",
+    "mk.r2": "The Hebrew shiur", "mk.r2d": "Yesterday · 52 min", "mk.plat": "Available on",
+    "ftr.credit": "Design & development", "ftr.creditN": "Leizer Froilich",
     "hero.title": "It's not the Daf.<br><em>It's the Yomi.</em>",
-    "hero.lead": "The world's largest daily Daf Yomi shiur, with Reb Eli Stefansky. One daf, every day, over 80,000 views a day across 49 locations in more than 30 countries. And every MDY system, from Aleph to Tav, in one place.",
+    "hero.lead": "The world's largest daily Daf Yomi shiur, with Reb Eli Stefansky.",
     "today.label": "Today's Daf", "today.next": "Next shiur", "today.hebdate": "Hebrew date", "today.il": "Jerusalem time",
     "stat.views": "views every day", "stat.locations": "locations worldwide", "stat.hours.n": "Millions", "stat.hours": "of learning hours every month", "stat.countries": "countries", "stat.dafim": "dafim in Shas", "stat.shidduch": "singles on MDY Shidduch",
 

@@ -26,6 +26,7 @@
     if (save) { try { localStorage.setItem("mdy-lang", lang); } catch (e) {}
       var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); }
     renderDaf(); tick(); renderClocks(); showQuote(qi, true);
+    if (window.__mdySplit) window.__mdySplit();
   }
 
   /* ---------- Israel time helpers ---------- */
@@ -70,6 +71,9 @@
     var pct = Math.round(((D.index + 1) / D.total) * 100);
     $("#shasPct").textContent = pct + "%";
     $("#shasBar").style.width = pct + "%";
+    $$('[data-bind="daf"]').forEach(function (el) { el.textContent = masName + " " + num; });
+    $$('[data-bind="pct"]').forEach(function (el) { el.textContent = pct + "%"; });
+    var ring = $("#mkRing"); if (ring) ring.dataset.pct = pct;
   }
 
   /* ---------- Shiur schedule (Israel time) ---------- */
@@ -101,6 +105,7 @@
     var name = t(n.key), cd = fmtCountdown(n.mins);
     $("#nextName").textContent = name; $("#nextName2").textContent = name;
     $("#nextIn").textContent = cd; $("#nextIn2").textContent = cd;
+    $$('[data-bind="nextin"]').forEach(function (el) { el.textContent = cd; });
   }
 
   /* local equivalents of the Israel times */
@@ -264,6 +269,110 @@
       track.scrollBy({ left: dir * Math.min(420, track.clientWidth * 0.85), behavior: "smooth" });
     });
   });
+
+  /* ---------- headings: word-by-word reveal ---------- */
+  function splitEl(el) {
+    if (el.querySelector(".w")) return;
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"), i = document.createElement("span");
+            w.className = "w"; i.className = "w__i"; i.style.setProperty("--wi", n++); i.textContent = part;
+            w.appendChild(i); frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== "BR") walk(c);
+      });
+    })(el);
+  }
+  var HEADS = "h1, .sec h2, .siyumx h2, .final h2";
+  function splitAll() { $$(HEADS).forEach(splitEl); layoutFlow(); }
+  window.__mdySplit = splitAll;
+  if ("IntersectionObserver" in window && !reduce) {
+    $$(HEADS).forEach(splitEl);
+    var hio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); hio.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    $$(HEADS).forEach(function (h) { h.classList.add("split-h"); hio.observe(h); });
+  }
+
+  /* ---------- buttons: gentle magnetic pull ---------- */
+  if (!reduce && matchMedia("(hover:hover)").matches) {
+    $$(".btn, .playlink__c").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
+
+  /* ---------- hero: cinematic card flow, synced with the stage ---------- */
+  var flow = $("#flow"), cards = $$(".fc"), slides = $$("#stage img"), fi = 0, ftimer = null, DUR = 5200;
+  function layoutFlow() {
+    if (!flow) return;
+    var n = cards.length, cw = cards[0].offsetWidth, dir = doc.dir === "rtl" ? -1 : 1;
+    var step = Math.min(cw * 0.86, flow.offsetWidth / 5.2);
+    cards.forEach(function (c, i) {
+      var o = i - fi; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
+      var a = Math.abs(o), x = o * step * dir;
+      c.style.transform = "translateX(" + x.toFixed(1) + "px) translateZ(" + (-a * 130) + "px) rotateY(" + (-o * dir * 24) + "deg)";
+      c.style.zIndex = 20 - a;
+      c.style.opacity = a > 2 ? 0 : a === 2 ? 0.55 : 1;
+      c.style.filter = a ? "brightness(" + (1 - a * 0.18) + ")" : "none";
+      c.style.pointerEvents = a > 2 ? "none" : "";
+      c.classList.toggle("is-on", a === 0);
+      c.tabIndex = a > 2 ? -1 : 0;
+    });
+  }
+  function runBar() {
+    var bar = $("#flowBar"); if (!bar) return;
+    bar.classList.toggle("run", false); void bar.offsetWidth;
+    if (ftimer) { bar.style.setProperty("--dur", DUR + "ms"); bar.classList.add("run"); }
+  }
+  function goFlow(i) {
+    if (!flow) return;
+    fi = (i + cards.length) % cards.length;
+    slides.forEach(function (s, k) { s.classList.toggle("is-on", k === fi); });
+    layoutFlow();
+    var idx = $("#flowIdx"); if (idx) idx.textContent = String(fi + 1).padStart(2, "0");
+    runBar();
+  }
+  function startFlow() { if (reduce || ftimer || !flow) return; ftimer = setInterval(function () { goFlow(fi + 1); }, DUR); runBar(); }
+  function stopFlow() { clearInterval(ftimer); ftimer = null; var bar = $("#flowBar"); if (bar) bar.classList.toggle("run", false); }
+  if (flow) {
+    cards.forEach(function (c, i) {
+      c.addEventListener("click", function (e) { if (i !== fi) { e.preventDefault(); goFlow(i); } });
+    });
+    flow.addEventListener("pointerenter", stopFlow);
+    flow.addEventListener("pointerleave", startFlow);
+    flow.addEventListener("focusin", stopFlow);
+    window.addEventListener("resize", layoutFlow);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) startFlow(); else stopFlow(); }).observe($("#hero"));
+    layoutFlow();
+  }
+
+  /* ---------- app mockup: ring + tilt ---------- */
+  var ringEl = $("#mkRing"), mock = $(".mock");
+  if (ringEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return;
+      ringEl.style.strokeDashoffset = (113.1 * (1 - (+ringEl.dataset.pct || 93) / 100)).toFixed(1);
+      o.disconnect();
+    }, { threshold: 0.3 }).observe(ringEl);
+  }
+  if (mock && !reduce && matchMedia("(hover:hover)").matches) {
+    mock.addEventListener("pointermove", function (e) {
+      var r = mock.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      mock.style.transform = "rotateY(" + (x * 8).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+    });
+    mock.addEventListener("pointerleave", function () { mock.style.transform = ""; });
+  }
 
   /* ---------- boot ---------- */
   $("#yr").textContent = new Date().getFullYear();
