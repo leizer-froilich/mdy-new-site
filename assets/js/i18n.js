@@ -19,6 +19,17 @@ window.MDY_I18N = {
     "mk.shas": "of Shas behind you", "mk.cont": "Continue watching", "mk.r1": "Weekly review", "mk.r1d": "8 Minute Daf",
     "mk.r2": "The Hebrew shiur", "mk.r2d": "Yesterday · 52 min", "mk.plat": "Available on",
     "ftr.credit": "Design & development", "ftr.creditN": "Leizer Froilich",
+    "opt.m": "A standing partnership in the daily daf, from $30 a month.",
+    "opt.c1": "Become a partner",
+    "opt.o": "Dedicate a daf, a shiur or a masechta. L'iluy nishmas, for a refuah, for hatzlacha.",
+    "opt.c2": "Dedicate",
+    "opt.a": "Any amount",
+    "opt.ad": "Every amount is welcome, from $1, and every gift strengthens Torah.",
+    "opt.c3": "Donate",
+    "src.jv": "Source: The Jewish Vues",
+    "src.qjl": "Source: Queens Jewish Link",
+    "src.mi": "Source: Mishpacha",
+    "src.mdy": "Source: mdydaf.com",
     "hero.title": "It's not the Daf.<br><em>It's the Yomi.</em>",
     "hero.lead": "The world's largest daily Daf Yomi shiur, with Reb Eli Stefansky.",
     "today.label": "Today's Daf", "today.next": "Next shiur", "today.hebdate": "Hebrew date", "today.il": "Jerusalem time",
@@ -35,7 +46,7 @@ window.MDY_I18N = {
     "siyum.done": "of Shas is already behind us. It's not too late to join the siyum.",
 
     "sys.kicker": "From Aleph to Tav",
-    "sys.title": "22 systems.<br><em>22 letters.</em> One family.",
+    "sys.title": "22 ways to connect with MDY.<br><em>22 letters. One family.</em>",
     "sys.sub": "Everything MDY does, mapped to the Aleph-Bet. Pick a category, or simply go letter by letter.",
     "f.all": "All", "f.learn": "Learn", "f.community": "Community", "f.family": "Family", "f.support": "Support",
     "s1.t": "Daf Yomi", "s1.d": "The flagship English shiur. Yeshiva depth, live visual illustration, and a full daf every single day.",
@@ -85,7 +96,7 @@ window.MDY_I18N = {
     "re.chizuk": "Reb Eli's Chizuk", "re.mail": "Email Reb Eli",
 
     "fam.kicker": "More than a shiur",
-    "fam.title": "MDY is a family.<br><em>And a family needs systems.</em>",
+    "fam.title": "MDY is a family.<br><em>And a family needs a community.</em>",
     "fam.sub": "From the community of the daf grew systems that accompany learners beyond the walls of the Beis Medrash.",
     "sh.tag": "MDY Shidduch", "sh.t": "The way a shidduch should happen.",
     "sh.d": "A private, free platform from the MDY community. A few suggestions a day, matched with AI, and a real shadchan who takes it forward.",
@@ -114,10 +125,10 @@ window.MDY_I18N = {
     "t5.n": "Shadchanim", "t5.r": "Experienced shadchanim from within the community",
     "t6.n": "The Beis Medrash", "t6.r": "Gabbaim, minyanim and regular learners",
 
-    "gal.kicker": "MDY in Action", "gal.title": "When the Yomi becomes simcha.", "gal.all": "All albums",
+    "gal.kicker": "MDY in Action", "gal.title": "When the Yomi becomes everyone's simcha.", "gal.all": "All albums",
 
     "pa.kicker": "Behind every daf",
-    "pa.title": "Why does it take <em>$3 million</em> a year to keep MDY running?",
+    "pa.title": "Become a partner<br><em>in every daf, every day.</em>",
     "pa.sub": "13 departments carry the daf that reaches you every morning. Reb Eli explains each one, one minute at a time.",
     "b1": "AI & Shiur Art", "b2": "Video Editors", "b3": "Control Booth", "b4": "MDY English Gemara", "b5": "Marketing",
     "b6": "Beis Medrash", "b8": "Events & Content", "b9": "Kollel", "b10": "Website & App", "b11": "Satellite Locations",
@@ -169,7 +180,7 @@ window.MDY_I18N = {
     "app.sub": "Daf Yomi shiurim with Reb Eli, in English and Hebrew. For iPhone, Android and the web.",
     "app.ios.s": "Download on the", "app.and.s": "Get it on",
 
-    "fin.t": "No need to wait for the next masechta. You just need to start.",
+    "fin.t": "No need to wait for the next masechta.<br><em>You just need to start.</em>",
     "ftr.about": "Mercaz Daf Yomi. 9 Nachal Noam, Ramat Beit Shemesh.",
     "ftr.learn": "Learn", "ftr.comm": "Community", "ftr.sup": "Support", "ftr.l1": "Today's Daf", "ftr.concept": "New site concept"
   }

@@ -27,6 +27,7 @@
       var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); }
     renderDaf(); tick(); renderClocks(); showQuote(qi, true);
     if (window.__mdySplit) window.__mdySplit();
+    document.querySelectorAll("#nav a").forEach(function (a) { a.dataset.t = a.textContent; });
   }
 
   /* ---------- Israel time helpers ---------- */
@@ -56,21 +57,23 @@
     return MDYDaf.heNum(+o.day) + " " + (HMONTHS[o.month] || o.month) + " " + MDYDaf.heNum(+o.year % 1000);
   }
 
+  function setT(sel, v) { var e = $(sel); if (e) e.textContent = v; }
+
   /* ---------- Daf of the day ---------- */
   function renderDaf() {
     if (!window.MDYDaf) return;
     var p = ilParts(), D = MDYDaf.dafFor(p.y, p.m, p.d);
     var heb = hebDate();
     var masName = lang === "en" ? D.en : D.he, num = lang === "en" ? String(D.daf) : D.dafHe;
-    ["#dafMas", "#dafMas2"].forEach(function (s) { $(s).textContent = masName; });
-    ["#dafNum", "#dafNum2"].forEach(function (s) { $(s).textContent = num; });
-    $("#dafEn").textContent = lang === "en" ? D.he + " " + D.dafHe : D.en + " " + D.daf;
-    $("#hebDate").textContent = heb; $("#hebDate2").textContent = heb;
-    $("#cycleNo").textContent = D.cycle;
-    $("#siyumDays").textContent = D.siyumDaysLeft.toLocaleString();
+    ["#dafMas", "#dafMas2"].forEach(function (s) { setT(s, masName); });
+    ["#dafNum", "#dafNum2"].forEach(function (s) { setT(s, num); });
+    setT("#dafEn", lang === "en" ? D.he + " " + D.dafHe : D.en + " " + D.daf);
+    setT("#hebDate", heb); setT("#hebDate2", heb);
+    setT("#cycleNo", D.cycle);
+    setT("#siyumDays", D.siyumDaysLeft.toLocaleString());
     var pct = Math.round(((D.index + 1) / D.total) * 100);
-    $("#shasPct").textContent = pct + "%";
-    $("#shasBar").style.width = pct + "%";
+    setT("#shasPct", pct + "%");
+    var sb = $("#shasBar"); if (sb) sb.style.width = pct + "%";
     $$('[data-bind="daf"]').forEach(function (el) { el.textContent = masName + " " + num; });
     $$('[data-bind="pct"]').forEach(function (el) { el.textContent = pct + "%"; });
     var ring = $("#mkRing"); if (ring) ring.dataset.pct = pct;
@@ -103,8 +106,8 @@
   function tick() {
     var n = nextShiur(); if (!n) return;
     var name = t(n.key), cd = fmtCountdown(n.mins);
-    $("#nextName").textContent = name; $("#nextName2").textContent = name;
-    $("#nextIn").textContent = cd; $("#nextIn2").textContent = cd;
+    setT("#nextName", name); setT("#nextName2", name);
+    setT("#nextIn", cd); setT("#nextIn2", cd);
     $$('[data-bind="nextin"]').forEach(function (el) { el.textContent = cd; });
   }
 
@@ -149,7 +152,7 @@
   function showQuote(i, instant) {
     var el = $("#quote"); if (!el || !Q.en.length) return;
     qi = (i + Q.en.length) % Q.en.length;
-    var set = function () { el.textContent = "“" + (lang === "en" ? Q.en[qi] : Q.he[qi]) + "”"; $("#quoteN").textContent = qi + 1; el.classList.remove("is-out"); };
+    var set = function () { el.textContent = "“" + (lang === "en" ? Q.en[qi] : Q.he[qi]) + "”"; setT("#quoteN", qi + 1); el.classList.remove("is-out"); };
     if (instant) return set();
     el.classList.add("is-out"); setTimeout(set, 450);
   }
@@ -192,7 +195,11 @@
       el.style.setProperty("--d", Math.min(sib, 6) * 0.08 + "s");
       io.observe(el);
     });
-    $$(".sys").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+    /* the wipe clips the card, so watch it with threshold 0 */
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); sio.unobserve(e.target); } });
+    }, { threshold: 0, rootMargin: "0px 0px -60px 0px" });
+    $$(".sys").forEach(function (el) { el.classList.add("reveal"); sio.observe(el); });
   } else { $$(".reveal").forEach(function (el) { el.classList.add("is-in"); }); }
 
   /* ---------- system filters + glow ---------- */
@@ -230,7 +237,7 @@
     var ms = Math.max(0, SIYUM - Date.now()), s = Math.floor(ms / 1000);
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     if (!$("#cdD")) return;
-    $("#cdD").textContent = d; $("#cdH").textContent = pad(h); $("#cdM").textContent = pad(m); $("#cdS").textContent = pad(s % 60);
+    setT("#cdD", d); setT("#cdH", pad(h)); setT("#cdM", pad(m)); setT("#cdS", pad(s % 60));
   }
   var ics = $("#icsBtn");
   if (ics) ics.addEventListener("click", function () {
@@ -261,14 +268,6 @@
     });
   });
 
-  /* ---------- ideas carousel ---------- */
-  var track = $("#ideasTrack");
-  $$("[data-scroll]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var dir = +b.dataset.scroll * (doc.dir === "rtl" ? -1 : 1);
-      track.scrollBy({ left: dir * Math.min(420, track.clientWidth * 0.85), behavior: "smooth" });
-    });
-  });
 
   /* ---------- headings: word-by-word reveal ---------- */
   function splitEl(el) {
@@ -299,6 +298,7 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); hio.unobserve(e.target); } });
     }, { threshold: 0.2 });
     $$(HEADS).forEach(function (h) { h.classList.add("split-h"); hio.observe(h); });
+    var h1 = $(".hero__title"); if (h1) setTimeout(function () { h1.classList.add("is-in"); }, 120);
   }
 
   /* ---------- buttons: gentle magnetic pull ---------- */
@@ -374,8 +374,57 @@
     mock.addEventListener("pointerleave", function () { mock.style.transform = ""; });
   }
 
+
+  /* ---------- hero background: slow crossfade ---------- */
+  (function () {
+    var imgs = $$("#stage img"), k = 0;
+    if (imgs.length < 2 || reduce) return;
+    setInterval(function () {
+      if (document.hidden || window.scrollY > innerHeight) return;
+      k = (k + 1) % imgs.length;
+      imgs.forEach(function (im, i) { im.classList.toggle("is-on", i === k); });
+    }, 6500);
+  })();
+
+  /* ---------- 22 options: staggered wipe ---------- */
+  $$(".sys").forEach(function (el, i) { el.style.setProperty("--d", (i % 4) * 0.09 + "s"); });
+
+  /* ---------- ideas: continuous auto-scroll (arrows on mobile only) ---------- */
+  (function () {
+    var tr = $("#ideasTrack"); if (!tr) return;
+    var orig = $$(".idea", tr);
+    orig.forEach(function (c) { var d = c.cloneNode(true); d.setAttribute("aria-hidden", "true"); $$("a", d).forEach(function (a) { a.tabIndex = -1; }); tr.appendChild(d); });
+    var paused = false, pos = 0, lastT = 0;
+    function half() { return tr.scrollWidth / 2; }
+    function loop(t) {
+      var dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+      if (!paused && !reduce) {
+        pos += dt * 0.045;
+        if (pos >= half()) pos -= half();
+        tr.scrollLeft = (doc.dir === "rtl" ? -1 : 1) * pos;
+      }
+      requestAnimationFrame(loop);
+    }
+    ["pointerenter", "touchstart", "focusin"].forEach(function (ev) { tr.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ["pointerleave", "touchend", "focusout"].forEach(function (ev) { tr.addEventListener(ev, function () { pos = Math.abs(tr.scrollLeft); paused = false; }, { passive: true }); });
+    $$("[data-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        paused = true; pos = Math.abs(tr.scrollLeft) + (+b.dataset.scroll) * Math.min(420, tr.clientWidth * 0.85);
+        tr.scrollTo({ left: (doc.dir === "rtl" ? -1 : 1) * pos, behavior: "smooth" });
+        setTimeout(function () { paused = false; }, 2500);
+      });
+    });
+    requestAnimationFrame(loop);
+  })();
+
+  /* ---------- final: play the shiur clip only while visible ---------- */
+  (function () {
+    var v = $("#finalVid"); if (!v || reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }, { threshold: 0.15 }).observe(v);
+  })();
+
   /* ---------- boot ---------- */
-  $("#yr").textContent = new Date().getFullYear();
+  setT("#yr", new Date().getFullYear());
   var initial = new URLSearchParams(location.search).get("lang");
   if (!initial) { try { initial = localStorage.getItem("mdy-lang"); } catch (e) {} }
   setLang(initial || "he", false);
